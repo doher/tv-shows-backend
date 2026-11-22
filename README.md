@@ -22,7 +22,7 @@ pnpm dev
 | `GET /api/shows?q=girls&genre=Drama&page=2` | `shows`, `genres`, `selectedGenre`, `page`, `pageCount`, `resultRange` |
 | `GET /api/favorites` | `{"shows":[...]}` |
 | `PUT /api/favorites/{id}` | Добавляет шоу по ID TVmaze; возвращает `shows` и `changed`. |
-| `DELETE /api/favorites/{id}` | Удаляет шоу по ID TVmaze; возвращает `shows` и `changed`. |
+| `DELETE /api/favorites/{id}` | Удаляет шоу по ID TVmaze и возвращает `shows`, `changed` и `removed`. В `removed` находится удалённая карточка или `null`, если шоу уже отсутствовало. |
 
 Для поиска обязателен `q`, остальные параметры необязательны. Сервер
 собирает жанры из всех совпадений, фильтрует их и отдаёт по три шоу
@@ -30,6 +30,7 @@ pnpm dev
 слишком большая страница ограничивается последней. `resultRange` содержит
 `first`, `last` и `total` уже после фильтрации.
 
+Во всех ответах избранного `shows` отсортирован по возрастанию ID TVmaze.
 Повторное добавление или удаление возвращает текущее избранное с
 `changed: false`. Данные при добавлении берутся из TVmaze по ID.
 

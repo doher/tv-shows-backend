@@ -22,12 +22,13 @@ export class FavoritesStore {
     return true;
   }
 
-  remove(id: number): boolean {
+  remove(id: number): Show | null {
     if (!this.has(id)) {
-      return false;
+      return null;
     }
 
+    const removed = this.favorite[id];
     delete this.favorite[id];
-    return true;
+    return removed;
   }
 }
