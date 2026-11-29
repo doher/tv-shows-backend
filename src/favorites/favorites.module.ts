@@ -8,5 +8,6 @@ import { FavoritesStore } from "./favorites.store.js";
   imports: [TvmazeModule],
   controllers: [FavoritesController],
   providers: [FavoritesService, FavoritesStore],
+  exports: [FavoritesStore],
 })
 export class FavoritesModule {}

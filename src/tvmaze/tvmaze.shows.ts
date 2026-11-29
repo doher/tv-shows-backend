@@ -1,4 +1,4 @@
-import { isShowId, type Show } from "../shows/show.js";
+import { isShowId, type ShowDetails } from "../shows/show.js";
 import { TvmazeError } from "./tvmaze.error.js";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -10,7 +10,7 @@ const isNonemptyString = (value: unknown): value is string =>
 const isStringList = (value: unknown): value is string[] =>
   Array.isArray(value) && value.every((item) => typeof item === "string");
 
-const decodeImage = (image: unknown): Show["image"] => {
+const decodeImage = (image: unknown): ShowDetails["image"] => {
   if (image == null) {
     return null;
   }
@@ -27,7 +27,7 @@ const decodeImage = (image: unknown): Show["image"] => {
   return { medium };
 };
 
-const decodeRating = (rating: unknown): Show["rating"] => {
+const decodeRating = (rating: unknown): ShowDetails["rating"] => {
   if (rating == null) {
     return { average: null };
   }
@@ -47,7 +47,7 @@ const decodeRating = (rating: unknown): Show["rating"] => {
   return { average };
 };
 
-const decodeShow = (body: unknown): Show => {
+const decodeShow = (body: unknown): ShowDetails => {
   if (!isRecord(body)) {
     throw new TvmazeError("upstream_error");
   }
@@ -76,7 +76,7 @@ const decodeShow = (body: unknown): Show => {
   };
 };
 
-export const decodeSearchResults = (body: unknown): Show[] => {
+export const decodeSearchResults = (body: unknown): ShowDetails[] => {
   if (!Array.isArray(body)) {
     throw new TvmazeError("upstream_error");
   }
@@ -90,7 +90,7 @@ export const decodeSearchResults = (body: unknown): Show[] => {
   });
 };
 
-export const decodeShowDetails = (body: unknown, expectedId: number): Show => {
+export const decodeShowDetails = (body: unknown, expectedId: number): ShowDetails => {
   const show = decodeShow(body);
   if (show.id !== expectedId) {
     throw new TvmazeError("upstream_error");

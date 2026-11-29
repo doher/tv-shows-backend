@@ -1,7 +1,7 @@
-import type { Show } from "../../show.js";
+import type { ShowDetails } from "../../show.js";
 
 export const filterShowsByGenre = (
-  matches: readonly Show[],
+  matches: readonly ShowDetails[],
   requestedGenre: string,
 ) => {
   const genres = [...new Set(matches.flatMap((show) => show.genres))].sort();

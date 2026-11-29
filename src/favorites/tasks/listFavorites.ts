@@ -1,9 +1,12 @@
-import type { Show } from "../../shows/show.js";
+import { type ShowDetails, withFavoriteStatus } from "../../shows/show.js";
 
 export type FavoriteListStore = {
-  list(): readonly Show[];
+  list(): readonly ShowDetails[];
 };
 
 export const listFavorites = (favorites: FavoriteListStore) => ({
-  shows: [...favorites.list()].sort((first, second) => first.id - second.id),
+  shows: favorites
+    .list()
+    .map((show) => withFavoriteStatus(show, true))
+    .sort((first, second) => first.id - second.id),
 });

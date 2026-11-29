@@ -1,13 +1,13 @@
-import type { Show } from "../../shows/show.js";
+import type { ShowDetails } from "../../shows/show.js";
 import { type FavoriteListStore, listFavorites } from "./listFavorites.js";
 
 type AddFavoriteStore = FavoriteListStore & {
   has(id: number): boolean;
-  add(show: Show): boolean;
+  add(show: ShowDetails): boolean;
 };
 
 type ShowSource = {
-  findShow(id: number): Promise<Show>;
+  findShow(id: number): Promise<ShowDetails>;
 };
 
 export const addFavorite = async (

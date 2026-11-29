@@ -6,7 +6,15 @@ export type Show = {
   premiered: string | null;
   image: { medium: string } | null;
   rating: { average: number | null };
+  isFavorite: boolean;
 };
+
+export type ShowDetails = Omit<Show, "isFavorite">;
+
+export const withFavoriteStatus = (
+  show: ShowDetails,
+  isFavorite: boolean,
+): Show => ({ ...show, isFavorite });
 
 const MIN_SHOW_ID = 1;
 

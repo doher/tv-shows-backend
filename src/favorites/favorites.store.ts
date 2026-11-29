@@ -1,11 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import type { Show } from "../shows/show.js";
+import type { ShowDetails } from "../shows/show.js";
 
 @Injectable()
 export class FavoritesStore {
-  private readonly favorite: Record<number, Show> = {};
+  private readonly favorite: Record<number, ShowDetails> = {};
 
-  list(): Show[] {
+  list(): ShowDetails[] {
     return Object.values(this.favorite);
   }
 
@@ -13,7 +13,7 @@ export class FavoritesStore {
     return Object.hasOwn(this.favorite, id);
   }
 
-  add(show: Show): boolean {
+  add(show: ShowDetails): boolean {
     if (this.has(show.id)) {
       return false;
     }
@@ -22,7 +22,7 @@ export class FavoritesStore {
     return true;
   }
 
-  remove(id: number): Show | null {
+  remove(id: number): ShowDetails | null {
     if (!this.has(id)) {
       return null;
     }

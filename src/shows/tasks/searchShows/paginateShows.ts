@@ -1,10 +1,10 @@
 import { FIRST_PAGE, PAGE_SIZE } from "../../pagination.constants.js";
-import type { Show } from "../../show.js";
+import type { ShowDetails } from "../../show.js";
 
 const EMPTY_RESULT_POSITION = 0;
 
 export const paginateShows = (
-  shows: readonly Show[],
+  shows: readonly ShowDetails[],
   requestedPage: number,
 ) => {
   const total = shows.length;
