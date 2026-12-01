@@ -1,4 +1,4 @@
-import { CACHE_TTL_MS } from "./tvmaze.constants.js";
+import { CACHE_TTL_MS } from "./tvmaze.constants.ts";
 
 const CLEANUP_IMMEDIATELY = 0;
 

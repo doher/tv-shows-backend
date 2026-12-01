@@ -1,5 +1,5 @@
-import { FIRST_PAGE } from "./pagination.constants.js";
-import type { ShowSearch } from "./tasks/searchShows/index.js";
+import { FIRST_PAGE } from "./pagination.constants.ts";
+import type { ShowSearch } from "./tasks/searchShows/index.ts";
 
 const firstString = (value: unknown): string => {
   const first = Array.isArray(value) ? value[0] : value;

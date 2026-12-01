@@ -1,7 +1,11 @@
 import { Injectable } from "@nestjs/common";
-import { FavoritesStore } from "../favorites/favorites.store.js";
-import { TvmazeClient } from "../tvmaze/tvmaze.client.js";
-import { searchShows, type ShowSearch } from "./tasks/searchShows/index.js";
+import { FavoritesStore } from "../favorites/favorites.store.ts";
+import { TvmazeClient } from "../tvmaze/tvmaze.client.ts";
+import {
+  type SearchPage,
+  searchShows,
+  type ShowSearch,
+} from "./tasks/searchShows/index.ts";
 
 @Injectable()
 export class ShowsService {
@@ -10,7 +14,7 @@ export class ShowsService {
     private readonly favorites: FavoritesStore,
   ) {}
 
-  search(search: ShowSearch) {
-    return searchShows(search, this.tvmaze, this.favorites);
+  search(search: ShowSearch, email: string | null): Promise<SearchPage> {
+    return searchShows(search, email, this.tvmaze, this.favorites);
   }
 }

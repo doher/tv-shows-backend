@@ -1,11 +1,12 @@
 import { Module } from "@nestjs/common";
-import { FavoritesModule } from "../favorites/favorites.module.js";
-import { TvmazeModule } from "../tvmaze/tvmaze.module.js";
-import { ShowsController } from "./shows.controller.js";
-import { ShowsService } from "./shows.service.js";
+import { AuthModule } from "../auth/auth.module.ts";
+import { FavoritesModule } from "../favorites/favorites.module.ts";
+import { TvmazeModule } from "../tvmaze/tvmaze.module.ts";
+import { ShowsController } from "./shows.controller.ts";
+import { ShowsService } from "./shows.service.ts";
 
 @Module({
-  imports: [TvmazeModule, FavoritesModule],
+  imports: [AuthModule, TvmazeModule, FavoritesModule],
   controllers: [ShowsController],
   providers: [ShowsService],
 })

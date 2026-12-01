@@ -1,7 +1,7 @@
 import "reflect-metadata";
 import { NestFactory } from "@nestjs/core";
-import { AppModule } from "./app.module.js";
-import { configureApp } from "./configure-app.js";
+import { AppModule } from "./app.module.ts";
+import { configureApp } from "./configure-app.ts";
 
 const DEFAULT_PORT = 8080;
 

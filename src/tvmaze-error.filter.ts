@@ -5,7 +5,7 @@ import {
   HttpStatus,
 } from "@nestjs/common";
 import type { Response } from "express";
-import { TvmazeError } from "./tvmaze/tvmaze.error.js";
+import { TvmazeError } from "./tvmaze/tvmaze.error.ts";
 
 const statusByCode: Record<TvmazeError["code"], HttpStatus> = {
   show_not_found: HttpStatus.NOT_FOUND,

@@ -1,6 +1,6 @@
 import type { INestApplication } from "@nestjs/common";
 import type { NextFunction, Request, Response } from "express";
-import { TvmazeErrorFilter } from "./tvmaze-error.filter.js";
+import { TvmazeErrorFilter } from "./tvmaze-error.filter.ts";
 
 export const configureApp = (app: INestApplication) => {
   const frontendOrigin = process.env.FRONTEND_ORIGIN?.trim();
@@ -23,8 +23,8 @@ export const configureApp = (app: INestApplication) => {
         origin: string | undefined,
         callback: (error: Error | null, allowed: boolean) => void,
       ) => callback(null, origin === frontendOrigin),
-      methods: ["GET", "PUT", "DELETE"],
-      allowedHeaders: [],
+      methods: ["GET", "POST", "PUT", "DELETE"],
+      allowedHeaders: ["Authorization", "Content-Type"],
       exposedHeaders: ["Retry-After"],
     });
   }

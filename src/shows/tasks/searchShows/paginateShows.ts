@@ -1,5 +1,5 @@
-import { FIRST_PAGE, PAGE_SIZE } from "../../pagination.constants.js";
-import type { ShowDetails } from "../../show.js";
+import { FIRST_PAGE, PAGE_SIZE } from "../../pagination.constants.ts";
+import type { ShowDetails } from "../../show.ts";
 
 const EMPTY_RESULT_POSITION = 0;
 

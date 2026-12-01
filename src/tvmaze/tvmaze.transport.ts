@@ -1,7 +1,7 @@
 import { HttpStatus } from "@nestjs/common";
 import { Buffer } from "node:buffer";
-import { MAX_RESPONSE_BYTES, REQUEST_TIMEOUT_MS } from "./tvmaze.constants.js";
-import { TvmazeError } from "./tvmaze.error.js";
+import { MAX_RESPONSE_BYTES, REQUEST_TIMEOUT_MS } from "./tvmaze.constants.ts";
+import { TvmazeError } from "./tvmaze.error.ts";
 
 const readJson = async (response: Response): Promise<unknown> => {
   if (!response.body) {

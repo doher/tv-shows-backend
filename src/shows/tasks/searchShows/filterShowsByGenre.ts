@@ -1,4 +1,4 @@
-import type { ShowDetails } from "../../show.js";
+import type { ShowDetails } from "../../show.ts";
 
 export const filterShowsByGenre = (
   matches: readonly ShowDetails[],

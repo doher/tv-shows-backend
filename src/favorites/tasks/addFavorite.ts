@@ -1,9 +1,10 @@
-import type { ShowDetails } from "../../shows/show.js";
-import { type FavoriteListStore, listFavorites } from "./listFavorites.js";
+import type { ShowDetails } from "../../shows/show.ts";
+import type { FavoriteUpdate } from "../favorite-results.ts";
+import { type FavoriteListStore, listFavorites } from "./listFavorites.ts";
 
 type AddFavoriteStore = FavoriteListStore & {
-  has(id: number): boolean;
-  add(show: ShowDetails): boolean;
+  has(email: string, id: number): boolean;
+  add(email: string, show: ShowDetails): boolean;
 };
 
 type ShowSource = {
@@ -11,16 +12,17 @@ type ShowSource = {
 };
 
 export const addFavorite = async (
+  email: string,
   id: number,
   favorites: AddFavoriteStore,
   source: ShowSource,
-) => {
-  if (favorites.has(id)) {
-    return { ...listFavorites(favorites), changed: false };
+): Promise<FavoriteUpdate> => {
+  if (favorites.has(email, id)) {
+    return { ...listFavorites(email, favorites), changed: false };
   }
 
   const show = await source.findShow(id);
-  const changed = favorites.add(show);
+  const changed = favorites.add(email, show);
 
-  return { ...listFavorites(favorites), changed };
+  return { ...listFavorites(email, favorites), changed };
 };

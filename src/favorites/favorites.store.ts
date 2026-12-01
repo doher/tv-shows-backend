@@ -1,34 +1,41 @@
 import { Injectable } from "@nestjs/common";
-import type { ShowDetails } from "../shows/show.js";
+import type { ShowDetails } from "../shows/show.ts";
+
+type UserFavorites = Record<number, ShowDetails>;
 
 @Injectable()
 export class FavoritesStore {
-  private readonly favorite: Record<number, ShowDetails> = {};
+  private readonly favoritesByEmail: Record<string, UserFavorites> =
+    Object.create(null);
 
-  list(): ShowDetails[] {
-    return Object.values(this.favorite);
+  list(email: string): ShowDetails[] {
+    return Object.values(this.favoritesByEmail[email] ?? {});
   }
 
-  has(id: number): boolean {
-    return Object.hasOwn(this.favorite, id);
+  has(email: string, id: number): boolean {
+    return this.favoritesByEmail[email]?.[id] !== undefined;
   }
 
-  add(show: ShowDetails): boolean {
-    if (this.has(show.id)) {
+  add(email: string, show: ShowDetails): boolean {
+    if (this.has(email, show.id)) {
       return false;
     }
 
-    this.favorite[show.id] = show;
+    const favorites = (this.favoritesByEmail[email] ??= {});
+    favorites[show.id] = show;
+
     return true;
   }
 
-  remove(id: number): ShowDetails | null {
-    if (!this.has(id)) {
+  remove(email: string, id: number): ShowDetails | null {
+    const favorites = this.favoritesByEmail[email];
+    const removed = favorites?.[id];
+    if (removed === undefined) {
       return null;
     }
 
-    const removed = this.favorite[id];
-    delete this.favorite[id];
+    delete favorites[id];
+
     return removed;
   }
 }

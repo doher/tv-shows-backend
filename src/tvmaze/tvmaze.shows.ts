@@ -1,5 +1,5 @@
-import { isShowId, type ShowDetails } from "../shows/show.js";
-import { TvmazeError } from "./tvmaze.error.js";
+import { isShowId, type ShowDetails } from "../shows/show.ts";
+import { TvmazeError } from "./tvmaze.error.ts";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);

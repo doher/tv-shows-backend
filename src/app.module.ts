@@ -1,7 +1,7 @@
 import { Module } from "@nestjs/common";
-import { FavoritesModule } from "./favorites/favorites.module.js";
-import { HealthController } from "./health.controller.js";
-import { ShowsModule } from "./shows/shows.module.js";
+import { FavoritesModule } from "./favorites/favorites.module.ts";
+import { HealthController } from "./health.controller.ts";
+import { ShowsModule } from "./shows/shows.module.ts";
 
 @Module({
   imports: [ShowsModule, FavoritesModule],

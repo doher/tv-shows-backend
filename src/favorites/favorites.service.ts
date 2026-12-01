@@ -1,9 +1,14 @@
 import { Injectable } from "@nestjs/common";
-import { TvmazeClient } from "../tvmaze/tvmaze.client.js";
-import { FavoritesStore } from "./favorites.store.js";
-import { addFavorite } from "./tasks/addFavorite.js";
-import { listFavorites } from "./tasks/listFavorites.js";
-import { removeFavorite } from "./tasks/removeFavorite.js";
+import { TvmazeClient } from "../tvmaze/tvmaze.client.ts";
+import type {
+  FavoritesList,
+  FavoriteUpdate,
+  RemoveFavoriteResult,
+} from "./favorite-results.ts";
+import { FavoritesStore } from "./favorites.store.ts";
+import { addFavorite } from "./tasks/addFavorite.ts";
+import { listFavorites } from "./tasks/listFavorites.ts";
+import { removeFavorite } from "./tasks/removeFavorite.ts";
 
 @Injectable()
 export class FavoritesService {
@@ -12,15 +17,15 @@ export class FavoritesService {
     private readonly tvmaze: TvmazeClient,
   ) {}
 
-  list() {
-    return listFavorites(this.favorites);
+  list(email: string): FavoritesList {
+    return listFavorites(email, this.favorites);
   }
 
-  add(id: number) {
-    return addFavorite(id, this.favorites, this.tvmaze);
+  add(email: string, id: number): Promise<FavoriteUpdate> {
+    return addFavorite(email, id, this.favorites, this.tvmaze);
   }
 
-  remove(id: number) {
-    return removeFavorite(id, this.favorites);
+  remove(email: string, id: number): RemoveFavoriteResult {
+    return removeFavorite(email, id, this.favorites);
   }
 }

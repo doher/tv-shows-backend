@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import type { ShowDetails } from "../shows/show.js";
-import { createResponseCache } from "./tvmaze.cache.js";
-import { decodeSearchResults, decodeShowDetails } from "./tvmaze.shows.js";
-import { fetchTvmazeJson } from "./tvmaze.transport.js";
+import type { ShowDetails } from "../shows/show.ts";
+import { createResponseCache } from "./tvmaze.cache.ts";
+import { decodeSearchResults, decodeShowDetails } from "./tvmaze.shows.ts";
+import { fetchTvmazeJson } from "./tvmaze.transport.ts";
 
 const DEFAULT_TVMAZE_URL = "https://api.tvmaze.com";
 
