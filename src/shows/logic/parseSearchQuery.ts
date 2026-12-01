@@ -1,8 +1,9 @@
-import { FIRST_PAGE } from "./pagination.constants.ts";
-import type { ShowSearch } from "./tasks/searchShows/index.ts";
+import { FIRST_PAGE } from "./paginationConstants.ts";
+import type { ShowSearch } from "./searchTypes.ts";
 
 const firstString = (value: unknown): string => {
   const first = Array.isArray(value) ? value[0] : value;
+
   return typeof first === "string" ? first : "";
 };
 

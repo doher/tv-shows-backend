@@ -1,5 +1,5 @@
-import { type ShowDetails, withFavoriteStatus } from "../../shows/show.ts";
-import type { FavoritesList } from "../favorite-results.ts";
+import { type ShowDetails, withFavoriteStatus } from "#show";
+import type { FavoritesList } from "../../types.ts";
 
 export type FavoriteListStore = {
   list(email: string): readonly ShowDetails[];

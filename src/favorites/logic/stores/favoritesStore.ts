@@ -1,5 +1,5 @@
+import type { ShowDetails } from "#show";
 import { Injectable } from "@nestjs/common";
-import type { ShowDetails } from "../shows/show.ts";
 
 type UserFavorites = Record<number, ShowDetails>;
 

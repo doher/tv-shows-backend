@@ -1,12 +1,12 @@
 import type { INestApplication } from "@nestjs/common";
 import type { NextFunction, Request, Response } from "express";
-import { TvmazeErrorFilter } from "./tvmaze-error.filter.ts";
+import { TvmazeErrorFilter } from "./tvmaze/tvmaze-error.filter.ts";
 
-export const configureApp = (app: INestApplication) => {
+export const configureApp = (app: INestApplication): INestApplication => {
   const frontendOrigin = process.env.FRONTEND_ORIGIN?.trim();
 
   app.setGlobalPrefix("api");
-  app.use((_request: Request, response: Response, next: NextFunction) => {
+  app.use((_request: Request, response: Response, next: NextFunction): void => {
     response.setHeader("Cache-Control", "no-store");
 
     if (frontendOrigin) {

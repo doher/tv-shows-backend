@@ -8,8 +8,8 @@ import {
   HttpStatus,
   Post,
 } from "@nestjs/common";
+import { parseBearerToken } from "../http/parseBearerToken.ts";
 import { AuthService } from "./auth.service.ts";
-import { parseBearerToken } from "./parse-bearer-token.ts";
 import type { Session } from "./session.ts";
 
 const parseEmail = (value: unknown): string => {

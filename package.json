@@ -3,6 +3,12 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "imports": {
+    "#show": {
+      "types": "./src/shared/show.ts",
+      "default": "./dist/shared/show.js"
+    }
+  },
   "packageManager": "pnpm@11.25.0",
   "engines": {
     "node": "^22.22.3 || ^24.15.0 || >=26.0.0"

@@ -1,4 +1,4 @@
-import type { Show } from "../shows/show.ts";
+import type { Show } from "#show";
 
 export type FavoritesList = {
   shows: Show[];

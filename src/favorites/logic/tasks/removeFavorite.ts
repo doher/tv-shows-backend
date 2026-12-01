@@ -1,5 +1,5 @@
-import { type ShowDetails, withFavoriteStatus } from "../../shows/show.ts";
-import type { RemoveFavoriteResult } from "../favorite-results.ts";
+import { type ShowDetails, withFavoriteStatus } from "#show";
+import type { RemoveFavoriteResult } from "../../types.ts";
 import { type FavoriteListStore, listFavorites } from "./listFavorites.ts";
 
 type RemoveFavoriteStore = FavoriteListStore & {

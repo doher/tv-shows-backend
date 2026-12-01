@@ -1,4 +1,4 @@
-export type Show = {
+export interface ShowDetails {
   id: number;
   name: string;
   url: string;
@@ -6,10 +6,11 @@ export type Show = {
   premiered: string | null;
   image: { medium: string } | null;
   rating: { average: number | null };
-  isFavorite: boolean;
-};
+}
 
-export type ShowDetails = Omit<Show, "isFavorite">;
+export interface Show extends ShowDetails {
+  isFavorite: boolean;
+}
 
 export const withFavoriteStatus = (
   show: ShowDetails,

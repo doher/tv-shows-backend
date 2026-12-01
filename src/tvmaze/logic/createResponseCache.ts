@@ -1,15 +1,17 @@
-import { CACHE_TTL_MS } from "./tvmaze.constants.ts";
+import { CACHE_TTL_MS } from "./constants.ts";
 
 const CLEANUP_IMMEDIATELY = 0;
 
 type CacheEntry<T> = { value: T; expiresAt: number };
 
-export const createResponseCache = <T>() => {
+type ResponseCache<T> = (url: string, load: () => Promise<T>) => Promise<T>;
+
+export const createResponseCache = <T>(): ResponseCache<T> => {
   const cache: Partial<Record<string, CacheEntry<T>>> = {};
   const pending = new Map<string, Promise<T>>();
   let nextCleanup = CLEANUP_IMMEDIATELY;
 
-  const cleanupExpired = (now: number) => {
+  const cleanupExpired = (now: number): void => {
     if (now < nextCleanup) {
       return;
     }
@@ -23,7 +25,7 @@ export const createResponseCache = <T>() => {
     nextCleanup = now + CACHE_TTL_MS;
   };
 
-  return (url: string, load: () => Promise<T>): Promise<T> => {
+  return (url, load) => {
     const now = Date.now();
     const cached = cache[url];
     if (cached && now < cached.expiresAt) {

@@ -1,18 +1,19 @@
 import { Injectable, UnauthorizedException } from "@nestjs/common";
-import type { Session, Sessions } from "./session.ts";
-import { logIn } from "./tasks/logIn.ts";
-import { logOut } from "./tasks/logOut.ts";
+import { SessionsStore } from "./logic/stores/sessionsStore.ts";
+import { logIn } from "./logic/tasks/logIn.ts";
+import { logOut } from "./logic/tasks/logOut.ts";
+import type { Session } from "./session.ts";
 
 @Injectable()
 export class AuthService {
-  private readonly sessions: Sessions = Object.create(null);
+  constructor(private readonly sessions: SessionsStore) {}
 
   logIn(email: string): Session {
     return logIn(email, this.sessions);
   }
 
   findEmail(token: string | null): string | null {
-    return token === null ? null : this.sessions[token] ?? null;
+    return token === null ? null : this.sessions.findEmail(token);
   }
 
   requireSession(token: string | null): Session {

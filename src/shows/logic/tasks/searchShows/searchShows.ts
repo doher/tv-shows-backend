@@ -1,21 +1,7 @@
-import { type Show, type ShowDetails, withFavoriteStatus } from "../../show.ts";
+import { type ShowDetails, withFavoriteStatus } from "#show";
+import type { SearchPage, ShowSearch } from "../../searchTypes.ts";
 import { filterShowsByGenre } from "./filterShowsByGenre.ts";
 import { paginateShows } from "./paginateShows.ts";
-
-export type ShowSearch = {
-  query: string;
-  genre: string;
-  page: number;
-};
-
-export type SearchPage = {
-  shows: Show[];
-  genres: string[];
-  selectedGenre: string | null;
-  page: number;
-  pageCount: number;
-  resultRange: { first: number; last: number; total: number };
-};
 
 type SearchSource = {
   searchShows(query: string): Promise<readonly ShowDetails[]>;

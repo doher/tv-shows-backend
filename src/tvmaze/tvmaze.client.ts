@@ -1,8 +1,8 @@
 import { Injectable } from "@nestjs/common";
-import type { ShowDetails } from "../shows/show.ts";
-import { createResponseCache } from "./tvmaze.cache.ts";
-import { decodeSearchResults, decodeShowDetails } from "./tvmaze.shows.ts";
-import { fetchTvmazeJson } from "./tvmaze.transport.ts";
+import type { ShowDetails } from "#show";
+import { createResponseCache } from "./logic/createResponseCache.ts";
+import { decodeSearchResults, decodeShowDetails } from "./logic/decodeShows.ts";
+import { fetchTvmazeJson } from "./logic/fetchTvmazeJson.ts";
 
 const DEFAULT_TVMAZE_URL = "https://api.tvmaze.com";
 
@@ -18,16 +18,20 @@ export class TvmazeClient {
   searchShows(query: string): Promise<ShowDetails[]> {
     const params = new URLSearchParams({ q: query });
     const url = `${this.baseUrl}/search/shows?${params}`;
+
     return this.searches(url, async () => {
       const body = await fetchTvmazeJson(url);
+
       return decodeSearchResults(body);
     });
   }
 
   findShow(id: number): Promise<ShowDetails> {
     const url = `${this.baseUrl}/shows/${id}`;
+
     return this.details(url, async () => {
       const body = await fetchTvmazeJson(url, true);
+
       return decodeShowDetails(body, id);
     });
   }

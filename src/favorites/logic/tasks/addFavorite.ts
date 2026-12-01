@@ -1,5 +1,5 @@
-import type { ShowDetails } from "../../shows/show.ts";
-import type { FavoriteUpdate } from "../favorite-results.ts";
+import type { ShowDetails } from "#show";
+import type { FavoriteUpdate } from "../../types.ts";
 import { type FavoriteListStore, listFavorites } from "./listFavorites.ts";
 
 type AddFavoriteStore = FavoriteListStore & {

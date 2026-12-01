@@ -1,7 +1,7 @@
 import { HttpStatus } from "@nestjs/common";
 import { Buffer } from "node:buffer";
-import { MAX_RESPONSE_BYTES, REQUEST_TIMEOUT_MS } from "./tvmaze.constants.ts";
-import { TvmazeError } from "./tvmaze.error.ts";
+import { MAX_RESPONSE_BYTES, REQUEST_TIMEOUT_MS } from "./constants.ts";
+import { TvmazeError } from "./tvmazeError.ts";
 
 const readJson = async (response: Response): Promise<unknown> => {
   if (!response.body) {
@@ -34,7 +34,10 @@ const readJson = async (response: Response): Promise<unknown> => {
   return JSON.parse(Buffer.concat(chunks, size).toString("utf8"));
 };
 
-const readHttpError = (response: Response, allowNotFound: boolean) => {
+const readHttpError = (
+  response: Response,
+  allowNotFound: boolean,
+): TvmazeError => {
   if (response.status === HttpStatus.TOO_MANY_REQUESTS) {
     return new TvmazeError(
       "rate_limited",

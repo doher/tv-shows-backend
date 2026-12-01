@@ -1,5 +1,5 @@
-import { isShowId, type ShowDetails } from "../shows/show.ts";
-import { TvmazeError } from "./tvmaze.error.ts";
+import { isShowId, type ShowDetails } from "#show";
+import { TvmazeError } from "./tvmazeError.ts";
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === "object" && value !== null && !Array.isArray(value);
@@ -40,6 +40,7 @@ const decodeRating = (rating: unknown): ShowDetails["rating"] => {
   const isInvalidAverage =
     average !== null &&
     (typeof average !== "number" || !Number.isFinite(average));
+
   if (isInvalidAverage) {
     throw new TvmazeError("upstream_error");
   }
@@ -57,6 +58,7 @@ const decodeShow = (body: unknown): ShowDetails => {
   const premiered = body.premiered ?? null;
   const hasRequiredFields =
     isShowId(id) && isNonemptyString(name) && isNonemptyString(url);
+
   if (!hasRequiredFields || !isStringList(genres)) {
     throw new TvmazeError("upstream_error");
   }
@@ -90,8 +92,12 @@ export const decodeSearchResults = (body: unknown): ShowDetails[] => {
   });
 };
 
-export const decodeShowDetails = (body: unknown, expectedId: number): ShowDetails => {
+export const decodeShowDetails = (
+  body: unknown,
+  expectedId: number,
+): ShowDetails => {
   const show = decodeShow(body);
+
   if (show.id !== expectedId) {
     throw new TvmazeError("upstream_error");
   }
