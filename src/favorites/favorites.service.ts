@@ -1,5 +1,5 @@
 import { Injectable } from "@nestjs/common";
-import { TvmazeClient } from "../tvmaze/tvmaze.client.ts";
+import { ShowCatalog } from "../libs/showCatalog/showCatalog.ts";
 import { FavoritesStore } from "./logic/stores/favoritesStore.ts";
 import { addFavorite } from "./logic/tasks/addFavorite.ts";
 import { listFavorites } from "./logic/tasks/listFavorites.ts";
@@ -14,7 +14,7 @@ import type {
 export class FavoritesService {
   constructor(
     private readonly favorites: FavoritesStore,
-    private readonly tvmaze: TvmazeClient,
+    private readonly catalog: ShowCatalog,
   ) {}
 
   has(email: string, id: number): boolean {
@@ -26,7 +26,7 @@ export class FavoritesService {
   }
 
   add(email: string, id: number): Promise<FavoriteUpdate> {
-    return addFavorite(email, id, this.favorites, this.tvmaze);
+    return addFavorite(email, id, this.favorites, this.catalog);
   }
 
   remove(email: string, id: number): RemoveFavoriteResult {

@@ -1,6 +1,5 @@
 import type { INestApplication } from "@nestjs/common";
 import type { NextFunction, Request, Response } from "express";
-import { TvmazeErrorFilter } from "./tvmaze/tvmaze-error.filter.ts";
 
 export const configureApp = (app: INestApplication): INestApplication => {
   const frontendOrigin = process.env.FRONTEND_ORIGIN?.trim();
@@ -15,7 +14,6 @@ export const configureApp = (app: INestApplication): INestApplication => {
 
     next();
   });
-  app.useGlobalFilters(new TvmazeErrorFilter());
 
   if (frontendOrigin) {
     app.enableCors({
