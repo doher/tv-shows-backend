@@ -8,16 +8,16 @@ import type { Session } from "./session.ts";
 export class AuthService {
   constructor(private readonly sessions: SessionsStore) {}
 
-  logIn(email: string): Session {
+  logIn(email: string): Promise<Session> {
     return logIn(email, this.sessions);
   }
 
-  findEmail(token: string | null): string | null {
+  async findEmail(token: string | null): Promise<string | null> {
     return token === null ? null : this.sessions.findEmail(token);
   }
 
-  requireSession(token: string | null): Session {
-    const email = this.findEmail(token);
+  async requireSession(token: string | null): Promise<Session> {
+    const email = await this.findEmail(token);
     if (token === null || email === null) {
       throw new UnauthorizedException();
     }
@@ -25,8 +25,10 @@ export class AuthService {
     return { token, email };
   }
 
-  logOut(token: string | null): void {
-    const session = this.requireSession(token);
-    logOut(session.token, this.sessions);
+  async logOut(token: string | null): Promise<void> {
+    const removed = token !== null && (await logOut(token, this.sessions));
+    if (!removed) {
+      throw new UnauthorizedException();
+    }
   }
 }

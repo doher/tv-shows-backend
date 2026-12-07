@@ -13,7 +13,7 @@ export class ShowsController {
   ) {}
 
   @Get()
-  search(
+  async search(
     @Query() params: Record<string, unknown>,
     @Headers("authorization") authorization?: string,
   ): Promise<SearchPage> {
@@ -22,7 +22,7 @@ export class ShowsController {
       throw new BadRequestException({ error: "invalid_query" });
     }
 
-    const email = this.auth.findEmail(parseBearerToken(authorization));
+    const email = await this.auth.findEmail(parseBearerToken(authorization));
 
     return this.shows.search(search, email);
   }

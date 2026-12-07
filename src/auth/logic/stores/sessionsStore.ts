@@ -1,20 +1,23 @@
-import { Injectable } from "@nestjs/common";
 import type { Session } from "../../session.ts";
 
-@Injectable()
-export class SessionsStore {
-  private readonly emailByToken: Record<string, string | undefined> =
-    Object.create(null);
+export abstract class SessionsStore {
+  abstract findEmail(token: string): Promise<string | null>;
+  abstract setSession(session: Session): Promise<void>;
+  abstract removeSession(token: string): Promise<boolean>;
+}
 
-  findEmail(token: string): string | null {
-    return this.emailByToken[token] ?? null;
+export class MemorySessionsStore extends SessionsStore {
+  private readonly emailByToken = new Map<string, string>();
+
+  async findEmail(token: string): Promise<string | null> {
+    return this.emailByToken.get(token) ?? null;
   }
 
-  setSession({ token, email }: Session): void {
-    this.emailByToken[token] = email;
+  async setSession({ token, email }: Session): Promise<void> {
+    this.emailByToken.set(token, email);
   }
 
-  removeSession(token: string): void {
-    delete this.emailByToken[token];
+  async removeSession(token: string): Promise<boolean> {
+    return this.emailByToken.delete(token);
   }
 }

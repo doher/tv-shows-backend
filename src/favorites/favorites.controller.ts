@@ -34,37 +34,42 @@ export class FavoritesController {
   ) {}
 
   @Get()
-  list(@Headers("authorization") authorization?: string): FavoritesList {
-    const email = this.requireEmail(authorization);
+  async list(
+    @Headers("authorization") authorization?: string,
+  ): Promise<FavoritesList> {
+    const email = await this.requireEmail(authorization);
 
     return this.favorites.list(email);
   }
 
   @Put(":id")
-  add(
+  async add(
     @Param("id") id: string,
     @Headers("authorization") authorization?: string,
   ): Promise<FavoriteUpdate> {
-    const email = this.requireEmail(authorization);
+    const email = await this.requireEmail(authorization);
     const showId = parseFavoriteId(id);
 
     return this.favorites.add(email, showId);
   }
 
   @Delete(":id")
-  remove(
+  async remove(
     @Param("id") id: string,
     @Headers("authorization") authorization?: string,
-  ): RemoveFavoriteResult {
-    const email = this.requireEmail(authorization);
+  ): Promise<RemoveFavoriteResult> {
+    const email = await this.requireEmail(authorization);
     const showId = parseFavoriteId(id);
 
     return this.favorites.remove(email, showId);
   }
 
-  private requireEmail(authorization: string | undefined): string {
+  private async requireEmail(
+    authorization: string | undefined,
+  ): Promise<string> {
     const token = parseBearerToken(authorization);
+    const { email } = await this.auth.requireSession(token);
 
-    return this.auth.requireSession(token).email;
+    return email;
   }
 }

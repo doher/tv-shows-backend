@@ -27,23 +27,26 @@ export class AuthController {
 
   @Post("login")
   @HttpCode(HttpStatus.OK)
-  logIn(@Body("email") value: unknown): Session {
+  logIn(@Body("email") value: unknown): Promise<Session> {
     return this.auth.logIn(parseEmail(value));
   }
 
   @Get("me")
-  currentUser(
+  async currentUser(
     @Headers("authorization") authorization?: string,
-  ): { email: string } {
-    const { email } = this.auth.requireSession(parseBearerToken(authorization));
+  ): Promise<{ email: string }> {
+    const token = parseBearerToken(authorization);
+    const { email } = await this.auth.requireSession(token);
 
     return { email };
   }
 
   @Post("logout")
   @HttpCode(HttpStatus.OK)
-  logOut(@Headers("authorization") authorization?: string): { ok: true } {
-    this.auth.logOut(parseBearerToken(authorization));
+  async logOut(
+    @Headers("authorization") authorization?: string,
+  ): Promise<{ ok: true }> {
+    await this.auth.logOut(parseBearerToken(authorization));
 
     return { ok: true };
   }
